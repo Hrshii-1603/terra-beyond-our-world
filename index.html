@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TERRA — Beyond Our World</title>
+<meta name="claude:search" content="A scroll-driven 3D website about planet Earth. Scrolling flies a camera from a rotating Earth to the Moon, the Sun, all eight planets, Earth's interior, its atmosphere and its surface. Visitors turn the globe, scrub Moon phases, jump between seasons, open any planet and see how far they have travelled. A live meter shows distance from home. Huge words sit behind the planets in a dark, cinematic space exhibition; an interactive solar system and astronomy explainer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..600&family=Jost:wght@400..600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="space" aria-hidden="true"></canvas>
+<div id="shade" aria-hidden="true"></div>
+<div id="labels"></div>
+<div id="meter" aria-hidden="true"><b id="mbig"></b><span id="msmall"></span></div>
+<a class="skip" href="#earth">Skip to content</a>
+
+<header>
+  <a class="logo" href="#top">TERRA.</a>
+  <nav id="nav" aria-label="Chapters">
+    <a href="#earth">Our planet</a><a href="#moon">Moon</a><a href="#sun">Seasons</a><a href="#system">Solar system</a><a href="#inside">Interior</a><a href="#air">Atmosphere</a><a href="#life">Life</a>
+  </nav>
+  <button id="menu" aria-expanded="false" aria-controls="nav">Chapters</button>
+</header>
+
+<main>
+<section id="top" style="--h:150">
+  <div class="view">
+    <div class="duo">
+      <div class="l"><h1>THE BLUE <br>PLANET.</h1></div>
+      <div class="r">
+        <p>Discover the extraordinary world we call home.</p>
+        <a class="btn" href="#earth">Begin the journey</a>
+      </div>
+    </div>
+    <p class="load" id="load" role="status"></p>
+  </div>
+</section>
+
+<section id="earth" style="--h:180">
+  <div class="view">
+    <div class="duo">
+      <div class="l">
+        <h2>Mostly water. Entirely home.</h2>
+        <p>71% of the surface is ocean. It is the only place we know of where anything is alive.</p>
+      </div>
+      <div class="r">
+        <dl class="stats">
+          <div><dt>Age</dt><dd><b data-n="4.54" data-d="2">4.54</b> billion years</dd></div>
+          <div><dt>Diameter</dt><dd><b data-n="12742">12,742</b> km</dd></div>
+          <div><dt>Tilt</dt><dd><b data-n="23.44" data-d="2" data-u="°">23.44°</b></dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="moon" style="--h:210">
+  <div class="view">
+    <div class="duo">
+      <div class="l">
+        <h2>It never shows us its back.</h2>
+        <p>The Moon spins once per orbit, so we only ever see one side. Every year it drifts 3.8 cm farther away.</p>
+      </div>
+      <div class="r">
+        <div class="phase">
+          <canvas id="disc" width="176" height="176" role="img" aria-label="The Moon as seen from Earth"></canvas>
+          <div><output id="phase" for="day">Full Moon</output><span id="lit">100% lit</span></div>
+        </div>
+        <input id="day" type="range" min="0" max="29.5" step="0.1" value="9" aria-label="Day of the lunar month">
+        <p class="note">Drag through a month. Distance not to scale.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sun" style="--h:330">
+  <div class="view">
+    <div class="duo steps" id="sunsteps">
+      <div class="l step">
+        <h2>Summer is just a lean.</h2>
+        <p>Earth tilts the same way all year. The half that leans toward the Sun gets summer. Distance has almost nothing to do with it.</p>
+      </div>
+      <div class="r step">
+        <div class="pick" id="seasons" role="group" aria-label="Choose a point in Earth's year"></div>
+        <p class="say" id="season" aria-live="polite"></p>
+        <p class="note">Sizes and distances not to scale.</p>
+      </div>
+      <div class="l step">
+        <h2>You are a space traveller.</h2>
+        <p>Even sitting still, you circle the Sun at 29.8 km every second. That adds up.</p>
+      </div>
+      <div class="r step">
+        <label for="age">Your age <output id="yrs" for="age">24</output></label>
+        <input id="age" type="range" min="1" max="100" step="1" value="24">
+        <p class="say">You have already travelled <b><span id="trip">23</span> billion km</b> around the Sun.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="system" style="--h:240">
+  <div class="view">
+    <div class="duo">
+      <div class="l">
+        <h2 id="pname">Eight planets, one star.</h2>
+        <p id="ptext"></p>
+      </div>
+      <div class="r">
+        <div class="pick" id="planets" role="group" aria-label="Choose a planet"></div>
+        <dl class="row" id="pfacts"></dl>
+        <div id="speedbox">
+          <label for="speed">Orbit speed <output id="spd" for="speed">1.0×</output></label>
+          <input id="speed" type="range" min="0" max="5" step="0.1" value="1">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="inside" style="--h:240">
+  <div class="view">
+    <div class="duo">
+      <div class="l">
+        <h2>There is a fire under your feet.</h2>
+        <p>Its centre is about as hot as the surface of the Sun. The deepest hole we ever drilled got 12 km of the 6,371 km down.</p>
+      </div>
+      <div class="r"><ol class="layers" id="layers"></ol></div>
+    </div>
+  </div>
+</section>
+
+<section id="air" style="--h:330">
+  <div class="view">
+    <div class="duo">
+      <div class="l">
+        <h2>Everything we breathe is this thin.</h2>
+        <p>Keep scrolling to climb from the ground to the edge of space.</p>
+        <p class="note">Layer heights are heavily stretched.</p>
+      </div>
+      <div class="r"><ol class="climb" id="climb"></ol></div>
+    </div>
+  </div>
+</section>
+
+<section id="life" style="--h:210">
+  <div class="view">
+    <div class="duo">
+      <div class="l">
+        <h2>And somehow, it is alive.</h2>
+        <p>About 8.7 million species are estimated to live here. Most still have no name.</p>
+      </div>
+      <div class="r">
+        <div class="pick" id="places" role="group" aria-label="Choose a place on Earth"></div>
+        <p class="say" id="place" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="home" style="--h:200">
+  <div class="view end">
+    <div>
+      <h2>Our only home.</h2>
+      <p>In 1990 Voyager 1 looked back from 6 billion km away. Every ocean, city and person fitted into one point of light.</p>
+      <a class="btn" href="#top">Travel back to Earth</a>
+    </div>
+  </div>
+</section>
+</main>
+
+
+<footer>
+  <p class="logo">TERRA.</p>
+  <p>Earth and Moon surfaces use maps derived from NASA imagery, from the three.js and three-globe projects. The other planets' surfaces are illustrations.</p>
+  <p>Figures: <a href="https://science.nasa.gov/solar-system/">NASA Solar System Exploration</a>. Species estimate: Mora et al., PLoS Biology, 2011.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
